@@ -34,7 +34,9 @@
 <div style="background:#4F5B3A;color:#F5EFE6;overflow:hidden">
     <div
         style="max-width:1280px;margin:0 auto;padding:34px 40px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 40px;font-family:'Fraunces',Georgia,serif;font-style:italic;font-size:40px">
-        <span>Femmes</span><span>Hommes</span><span>Enfants</span><span>Accessoires</span>
+        <?php foreach($categories as $categorie) { ?>
+<span><?php echo htmlspecialchars($categorie['nom']); ?></span>
+<?php  } ?>
     </div>
 </div>
 
@@ -49,28 +51,30 @@
     </div>
     <div
         style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:28px;align-items:start">
-        <a href="#femmes" style="display:flex;flex-direction:column;gap:14px"><img src="assets/images/women-01.jpg"
-                alt="Femmes" style="width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:999px 999px 0 0"><span
-                style="display:flex;justify-content:space-between;align-items:baseline"><span
-                    style="font-family:'Fraunces',Georgia,serif;font-size:28px">Femmes</span><span
-                    style="font-size:13px;color:#6B6358">01</span></span></a>
-        <a href="#hommes" style="display:flex;flex-direction:column;gap:14px;margin-top:56px"><img
-                src="assets/images/men-02.jpg" alt="Hommes"
-                style="width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:999px 999px 0 0"><span
-                style="display:flex;justify-content:space-between;align-items:baseline"><span
-                    style="font-family:'Fraunces',Georgia,serif;font-size:28px">Hommes</span><span
-                    style="font-size:13px;color:#6B6358">02</span></span></a>
-        <a href="#enfants" style="display:flex;flex-direction:column;gap:14px"><img src="assets/images/kid-01.jpg"
-                alt="Enfants" style="width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:999px 999px 0 0"><span
-                style="display:flex;justify-content:space-between;align-items:baseline"><span
-                    style="font-family:'Fraunces',Georgia,serif;font-size:28px">Enfants</span><span
-                    style="font-size:13px;color:#6B6358">03</span></span></a>
-        <a href="#" style="display:flex;flex-direction:column;gap:14px;margin-top:56px"><img
-                src="assets/images/baner-right-image-04.jpg" alt="Accessoires"
-                style="width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:999px 999px 0 0"><span
-                style="display:flex;justify-content:space-between;align-items:baseline"><span
-                    style="font-family:'Fraunces',Georgia,serif;font-size:28px">Accessoires</span><span
-                    style="font-size:13px;color:#6B6358">04</span></span></a>
+        
+
+<?php foreach ($categories as $i => $categorie): ?>
+    <a href="#<?= htmlspecialchars(strtolower($categorie['nom'])) ?>"
+       style="display:flex;flex-direction:column;gap:14px<?= $i % 2 === 1 ? ';margin-top:56px' : '' ?>">
+
+        <img src="assets/images/<?= htmlspecialchars($categorie['image']) ?>"
+             alt="<?= htmlspecialchars($categorie['nom']) ?>"
+             style="width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:999px 999px 0 0">
+
+        <span style="display:flex;justify-content:space-between;align-items:baseline">
+            <span style="font-family:'Fraunces',Georgia,serif;font-size:28px">
+                <?= htmlspecialchars($categorie['nom']) ?>
+            </span>
+            <span style="font-size:13px;color:#6B6358">
+                <?= sprintf('%02d', $i + 1) ?>
+            </span>
+        </span>
+    </a>
+<?php endforeach; ?>
+
+
+</div>
+
     </div>
 </section>
 
@@ -198,29 +202,6 @@
     </form>
 </section>
 
-<footer id="contact" style="background:#1F1B16;color:#E8E0D2">
-    <div
-        style="max-width:1280px;margin:0 auto;padding:80px 40px 40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:40px">
-        <div style="display:flex;flex-direction:column;gap:14px"><span
-                style="font-family:'Fraunces',Georgia,serif;font-style:italic;font-weight:600;font-size:32px;color:#F5EFE6">Hexashop</span>
-            <p style="margin:0;font-size:14px;max-width:260px">16501 Collins Ave, Sunny Isles Beach, FL 33160,
-                United States</p>
-            <p style="margin:0;font-size:14px">hexashop@company.com<br>010-020-0340</p>
-        </div>
-        <div style="display:flex;flex-direction:column;gap:10px;font-size:14px"><b
-                style="color:#F5EFE6;font-size:15px">Boutique</b><a href="#" style="padding:4px 0">Femmes</a><a href="#"
-                style="padding:4px 0">Hommes</a><a href="#" style="padding:4px 0">Enfants</a></div>
-        <div style="display:flex;flex-direction:column;gap:10px;font-size:14px"><b
-                style="color:#F5EFE6;font-size:15px">Liens utiles</b><a href="#" style="padding:4px 0">Accueil</a><a
-                href="#" style="padding:4px 0">À propos</a><a href="#" style="padding:4px 0">Aide</a><a href="#"
-                style="padding:4px 0">Contact</a></div>
-        <div style="display:flex;flex-direction:column;gap:10px;font-size:14px"><b
-                style="color:#F5EFE6;font-size:15px">Horaires</b><span>Tous les jours<br>07:30 -
-                21:30</span><span>North Miami Beach</span></div>
-    </div>
-    <div style="max-width:1280px;margin:0 auto;padding:0 40px 40px;font-size:13px;color:#B9B0A0">Copyright © 2022
-        HexaShop Co., Ltd. Tous droits réservés. Design d'origine : TemplateMo.</div>
-</footer>
 
 </div>
 
