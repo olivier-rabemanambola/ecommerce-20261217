@@ -82,3 +82,125 @@ font-weight:700;border-bottom:2px solid #1F1B16;padding:6px 0
     margin:0;font-family:'Fraunces',Georgia,serif;font-weight:400;font-size:52px;letter-spacing:-.02em;line-height:1.08
 }
 
+/* ======== Classes réutilisables ======== */
+
+/* ---------- Conteneur de section ----------
+   largeur max 1280 px, marges de 40 px à gauche et à droite.
+   Le padding vertical reste en ligne, section par section. */
+.conteneur {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding-left: 40px;
+  padding-right: 40px;
+}
+
+/* ---------- Boutons ---------- */
+/* plein : .bouton existe déjà plus haut ; on ajoute seulement le survol (sinon le texte devient orange sur fond orange) */
+.bouton:hover { color: #fff; }
+
+/* contour */
+.bouton-contour {
+  border: 1.5px solid #1F1B16;
+  border-radius: 999px;
+  padding: 11px 22px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+/* lien souligné */
+.bouton-lien,
+.bouton2 {
+  font-weight: 700;
+  border-bottom: 2px solid #1F1B16;
+  padding: 6px 0;
+}
+
+/* ---------- Titres ---------- */
+.titre {                     /* h1, h2, h3 en Fraunces */
+  margin: 0;
+  font-family: 'Fraunces', Georgia, serif;
+  font-weight: 400;
+}
+.titre-section {             /* titre de section (h2) */
+  font-size: 52px;
+  letter-spacing: -.02em;
+}
+.titre-bloc {                /* titre de bloc par catégorie (h3) */
+  font-style: italic;
+  font-size: 40px;
+}
+
+/* ---------- Grille ----------
+   Réglée par page avec --min (largeur minimale d'une colonne)
+   et --gap (espacement). Ex. : style="--min:300px;--gap:48px 28px" */
+.grille {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(var(--min, 250px), 100%), 1fr));
+  gap: var(--gap, 28px);
+}
+
+/* bloc « nouveautés » d'une catégorie (dans une .grille) */
+.bloc {
+  padding: 40px 0;
+  border-top: 1.5px solid #1F1B16;
+}
+
+/* ---------- Carte produit ---------- */
+.carte {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.carte img {
+  width: 100%;
+  aspect-ratio: 370/390;
+  object-fit: cover;
+  border-radius: 6px;
+}
+.carte-infos {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+.carte-nom {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 24px;
+}
+.carte-prix { font-weight: 700; }
+
+.carte--moyenne .carte-nom { font-size: 22px; }
+.carte--petite { gap: 10px; }
+.carte--petite .carte-nom { font-size: 20px; }
+
+.aligne-base { align-items: baseline; }
+
+/* ---------- Page produits ---------- */
+
+/* fil d'Ariane */
+.fil-ariane {
+  font-size: 13px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: #6B6358;
+  margin-bottom: 28px;
+}
+.fil-ariane .courant { color: #1F1B16; font-weight: 700; }
+
+/* onglets de catégories */
+.onglets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 32px;
+  margin-top: 48px;
+  padding: 14px 0;
+  border-top: 1.5px solid #1F1B16;
+  border-bottom: 1px solid #CFC5B5;
+  font-size: 15px;
+  font-weight: 500;
+}
+.onglet { padding: 8px 0; }
+.onglet--actif {
+  font-weight: 700;
+  border-bottom: 2px solid #B4472B;
+  color: #B4472B;
+}

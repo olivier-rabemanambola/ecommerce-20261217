@@ -3,8 +3,11 @@
 
 require __DIR__ . '/../vendor/autoload.php';
 require __DIR__ . '/../app/models/categorie.php';
+require __DIR__ . '/../app/models/produit.php';
+
 
 use App\Models\Categorie;
+use App\Models\Produit;
 
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
 Flight::register('db', 'PDO', ['sqlite:' . __DIR__ . '/../data/shop.db'], function ($pdo) {
@@ -17,17 +20,37 @@ function page(string $vue, array $donnees = [])
     $modeleCategorie = new Categorie(Flight::db());
     $categories = $modeleCategorie->liste_categories();
 
+    $donnees += ['titre' => 'Hexashop', 'categories' => $categories];
+
     Flight::render('partials/header', ['categories' => $categories], 'header');
-    Flight::render('partials/footer', [], 'footer');
+    Flight::render('partials/footer', ['categories' => $categories], 'footer');
     Flight::render($vue, $donnees, 'contenu');
     Flight::render('layout', $donnees);
 }
 
+Flight::route('/produits', function () {
+    $modelProduit = new Produit(Flight::db());
+    page('produits', ['produits' => $modelProduit->tous_les_produits(), 'active' => null]);
+});
+
+Flight::route('/categorie/@id:[0-9]+', function ($id) {
+    $modelProduit = new Produit(Flight::db());
+
+    $produits = $modelProduit->produits_par_categorie($id);
+    page('produits', ['produits' => $produits, 'active' => (int) $id]);
+}); 
+
 Flight::route('/', function () {
     $modeleCategorie = new Categorie(Flight::db());
+    $modelProduit = new Produit(Flight::db());
     $categories = $modeleCategorie->liste_categories();
 
-    page('home', ['titre' => 'Accueil', 'categories' => $categories ]);
+    $nouveautes = [];
+    foreach ($categories as $categorie) {
+        $nouveautes[$categorie['id']] = $modelProduit->derniers_produits($categorie['id'], 3);
+    }
+
+    page('home', ['titre' => 'Accueil', 'categories' => $categories, 'nouveautes' => $nouveautes]);
 });
 
 Flight::start();

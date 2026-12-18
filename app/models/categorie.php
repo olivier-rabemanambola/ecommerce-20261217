@@ -15,6 +15,5 @@ class Categorie
         $stmt->execute();
         return $stmt->fetchAll();
     }
-
 }
 ?>
