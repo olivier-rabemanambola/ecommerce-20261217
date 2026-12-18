@@ -30,4 +30,32 @@ class Produit
         $stmt->execute([$idCategorie]);
         return $stmt->fetchAll();
     }
+
+        public function fiche_produit($id)
+    {
+        $stmt = $this->db->prepare(
+            "SELECT p.*, c.nom AS categorie_nom
+             FROM produit p
+             LEFT JOIN categorie c ON c.id = p.categorie_id
+             WHERE p.id = ?"
+        );
+        $stmt->execute([$id]);
+        $produit = $stmt->fetch();
+
+        return $produit ?: null;
+    }
+
+    public function produits_similaires($id, $categorieId, $limite)
+    {
+        $limite = (int) $limite;
+
+        $stmt = $this->db->prepare(
+            "SELECT * FROM produit
+             WHERE id != ?
+             ORDER BY (categorie_id = ?) DESC, id DESC
+             LIMIT $limite"
+        );
+        $stmt->execute([$id, $categorieId]);
+        return $stmt->fetchAll();
+    }
 }

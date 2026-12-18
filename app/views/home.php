@@ -11,9 +11,8 @@
         </p>
 
         <div style="display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center">
-            <a href="products.html" class="bouton">Découvrir la collection</a>
-            <a href="#nouveautes" class="bouton2">Voir les
-                nouveautés</a>
+<a href="/produits" class="bouton">Découvrir la collection</a>
+            <a href="#nouveautes" class="bouton2">Voir les nouveautés</a>
         </div>
     </div>
 

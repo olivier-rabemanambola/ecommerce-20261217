@@ -53,4 +53,18 @@ Flight::route('/', function () {
     page('home', ['titre' => 'Accueil', 'categories' => $categories, 'nouveautes' => $nouveautes]);
 });
 
+Flight::route('/produit/@id:[0-9]+', function ($id) {
+    $modelProduit = new Produit(Flight::db());
+
+    $produit = $modelProduit->fiche_produit($id);
+    if (!$produit) {
+        Flight::notFound();
+        return;
+    }
+
+    $autres = $modelProduit->produits_similaires($id, $produit['categorie_id'], 3);
+
+    page('fiche', ['titre' => $produit['nom'], 'produit' => $produit, 'autres' => $autres]);
+});
+
 Flight::start();
